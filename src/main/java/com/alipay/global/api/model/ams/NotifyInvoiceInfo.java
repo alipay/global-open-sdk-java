@@ -30,7 +30,10 @@ public class NotifyInvoiceInfo {
   /** The cumulative amount of all PRE_PAYMENT credit notes applied to this invoice. */
   private Amount prePaymentCreditNotesAmount;
 
-  /** The cumulative refunded amount of all POST_PAYMENT credit notes (excluding voided ones). */
+  /**
+   * Cumulative non-voided POST_PAYMENT credit note amount, including processing and failed refunds
+   * until voided; not the successfully refunded amount. Quoted zero when none.
+   */
   private Amount postPaymentCreditNotesAmount;
 
   /** The current invoice total after all PRE_PAYMENT credit note adjustments. */
