@@ -5,15 +5,19 @@ import com.alipay.global.api.model.ams.NotifyInvoiceInfo;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 
-/** CREDIT_NOTE_RESULT payload. Acknowledge separately with the standard Result envelope. */
 @Data
 @EqualsAndHashCode(callSuper = true)
 public class AlipayCreditNoteNotify extends AlipayNotify {
 
   /**
-   * Required merchant creation request ID, shared by all events of this credit note. Used for
-   * correlation, not delivery deduplication. Maximum length: 64 characters. Delivery deduplication
-   * uses the outer envelope notify_id, which is not a payload member.
+   * Legacy payload notification ID. Current delivery deduplication uses notify_id in the outer
+   * envelope.
+   */
+  private String notifyId;
+
+  /**
+   * Merchant credit note creation request ID shared by all lifecycle events. Used for correlation;
+   * deduplicate deliveries with outer notify_id.
    */
   private String creditNoteRequestId;
 
@@ -26,7 +30,9 @@ public class AlipayCreditNoteNotify extends AlipayNotify {
   /** The customer ID associated with this credit note. Maximum length: 64 characters. */
   private String customerId;
 
-  /** The notification credit note projection, excluding detail-only merchant metadata. */
+  /**
+   * The full credit note object containing status, amounts, refund details, reason, and line items.
+   */
   private CreditNoteInfo creditNote;
 
   /** The associated invoice summary providing context and full amount breakdown. */

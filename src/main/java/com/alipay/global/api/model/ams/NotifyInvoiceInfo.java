@@ -27,18 +27,15 @@ public class NotifyInvoiceInfo {
    */
   private Amount originalAmount;
 
-  /** Cumulative non-voided PRE_PAYMENT amount; reduces invoice total. Zero when none. */
+  /** The cumulative amount of all PRE_PAYMENT credit notes applied to this invoice. */
   private Amount prePaymentCreditNotesAmount;
 
   /**
-   * Cumulative non-voided POST_PAYMENT amount, including processing/failed refunds until void. Does
-   * not change invoice total and is not the successfully-refunded amount.
+   * Cumulative non-voided POST_PAYMENT amount, including processing and failed refunds until
+   * voided. It is not the successfully refunded amount; quoted zero when none.
    */
   private Amount postPaymentCreditNotesAmount;
 
-  /**
-   * Current invoice total after PRE_PAYMENT reductions, equal to current totalAmount. POST_PAYMENT
-   * refunds do not change it; zero may transition the invoice to PAID.
-   */
+  /** The current invoice total after all PRE_PAYMENT credit note adjustments. */
   private Amount adjustedAmount;
 }

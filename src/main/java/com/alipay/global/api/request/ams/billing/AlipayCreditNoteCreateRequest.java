@@ -71,10 +71,7 @@ public class AlipayCreditNoteCreateRequest extends AlipayRequest<AlipayCreditNot
    */
   private String metadata;
 
-  /**
-   * The HTTPS URL for credit note notifications, up to 2048 characters. Omission or null sends no
-   * notifications. You are responsible for URL format and reachability.
-   */
+  /** The URL that receives credit note notifications. Maximum length: 2048 characters. */
   private String creditNoteNotifyUrl;
 
   public AlipayCreditNoteCreateRequest() {

@@ -12,6 +12,9 @@
 
 package com.alipay.global.api.model.ams;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import java.util.Map;
 import lombok.*;
 
@@ -34,7 +37,9 @@ public class LineItem {
   /** The description. Maximum length: 256 characters. */
   private String description;
 
-  /** The quantity. */
+  /** Quantity credited in quantity mode, from 1 to 999. Serialized as a JSON integer. */
+  @JsonSerialize(using = CreditNoteQuantitySerializer.class)
+  @JsonDeserialize(using = CreditNoteQuantityDeserializer.class)
   private String quantity;
 
   private Amount unitAmount;
@@ -43,4 +48,42 @@ public class LineItem {
 
   /** Custom metadata for special use cases. */
   private Map<String, String> metadata;
+
+  /**
+   * Money flow: C credits the customer; D debits the customer and subtracts itemAmount from the
+   * credit total.
+   */
+  private String direction;
+
+  /** Preserves the original eight-argument constructor. */
+  public LineItem(
+      String creditNoteItemId,
+      String type,
+      String invoiceItemId,
+      String description,
+      String quantity,
+      Amount unitAmount,
+      Amount itemAmount,
+      Map<String, String> metadata) {
+    this.creditNoteItemId = creditNoteItemId;
+    this.type = type;
+    this.invoiceItemId = invoiceItemId;
+    this.description = description;
+    this.quantity = quantity;
+    this.unitAmount = unitAmount;
+    this.itemAmount = itemAmount;
+    this.metadata = metadata;
+  }
+
+  /** Returns the quantity as a native integer without changing the legacy string accessor. */
+  @JsonIgnore
+  public Integer getQuantityValue() {
+    return quantity == null ? null : Integer.valueOf(quantity);
+  }
+
+  /** Sets the quantity using a native integer. */
+  @JsonIgnore
+  public void setQuantityValue(Integer quantityValue) {
+    quantity = quantityValue == null ? null : quantityValue.toString();
+  }
 }

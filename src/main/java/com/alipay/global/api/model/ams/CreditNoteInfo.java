@@ -3,7 +3,10 @@ package com.alipay.global.api.model.ams;
 import java.util.List;
 import lombok.*;
 
-/** Credit note notification projection. Detail-only merchant metadata is excluded. */
+/**
+ * Full credit note object for notifyCreditNote. Contains status, amounts, refund details, and line
+ * items.
+ */
 @Data
 @Builder
 @NoArgsConstructor
@@ -28,27 +31,33 @@ public class CreditNoteInfo {
   private Amount totalAmount;
 
   /**
-   * Optional planned original-method refund amount for refund-bearing POST_PAYMENT notes.
-   * Absent/null for note-only POST_PAYMENT and PRE_PAYMENT; does not prove completion.
+   * Saved planned original-method refund for refund-bearing POST_PAYMENT. Absent/null for note-only
+   * POST_PAYMENT and PRE_PAYMENT; does not prove completion.
    */
   private Amount refundAmount;
 
   /**
-   * Optional refund progress: REFUND_INITIATED, REFUND_SUCCEEDED or REFUND_FAILED. Absent/null
-   * before progress or for note-only notes. PRE_PAYMENT uses NOT_APPLICABLE where represented.
+   * Saved refund progress: REFUND_INITIATED, REFUND_SUCCEEDED, or REFUND_FAILED. Absent/null before
+   * progress or for note-only notes; PRE_PAYMENT uses NOT_APPLICABLE where represented.
    */
   private String refundStatus;
 
   /**
-   * Optional payment-system refund reference when obtained. Absent/null beforehand, for note-only
-   * POST_PAYMENT and PRE_PAYMENT. A reference alone does not prove success.
+   * Saved payment-system refund reference when obtained. Absent/null beforehand, for note-only
+   * POST_PAYMENT and PRE_PAYMENT; does not prove success.
    */
   private String refundId;
 
-  /** Optional REFUND routing when provided at creation; null when omitted. */
+  /**
+   * Original-method refund routing REFUND. Present when supplied at creation; otherwise
+   * absent/null.
+   */
   private String refundDestination;
 
-  /** The structured reason code. Maximum length: 32 characters. */
+  /**
+   * Structured reason: DUPLICATE, FRAUDULENT, ORDER_CHANGE, PRODUCT_UNSATISFACTORY,
+   * PRICE_ADJUSTMENT, or OTHER.
+   */
   private String reason;
 
   /** The free-text description of the reason. Maximum length: 512 characters. */
@@ -78,27 +87,6 @@ public class CreditNoteInfo {
   /** The creation timestamp. ISO 8601 format. Maximum length: 29 characters. */
   private String createdAt;
 
-  /** Optional line items, at most 100; the service returns [] when absent. */
-  private List<NotificationLineItem> items;
-
-  /** Notification line item projection; excludes detail-only metadata. */
-  @Data
-  @Builder
-  @NoArgsConstructor
-  @AllArgsConstructor
-  public static class NotificationLineItem {
-    private String creditNoteItemId;
-    private String type;
-    private String invoiceItemId;
-    private String description;
-
-    /** Quantity in quantity mode only, from 1 to 999. */
-    private Integer quantity;
-
-    /** Required C (credit) or D (debit); D itemAmount is subtracted from the credit total. */
-    private String direction;
-
-    private Amount unitAmount;
-    private Amount itemAmount;
-  }
+  /** The line items. Maximum 100 elements. */
+  private List<LineItem> items;
 }
