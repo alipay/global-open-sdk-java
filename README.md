@@ -1,6 +1,6 @@
 # Antom SDK for Java
 
-Latest release: **3.2.4**
+Latest release: **3.2.5**
 
 ## Installation
 
@@ -8,7 +8,7 @@ Latest release: **3.2.4**
 <dependency>
     <groupId>com.alipay.global.sdk</groupId>
     <artifactId>global-open-sdk-java</artifactId>
-    <version>3.2.4</version>
+    <version>3.2.5</version>
 </dependency>
 ```
 
