@@ -31,8 +31,8 @@ public class NotifyInvoiceInfo {
   private Amount prePaymentCreditNotesAmount;
 
   /**
-   * Cumulative non-voided POST_PAYMENT amount, including processing and failed refunds until
-   * voided. It is not the successfully refunded amount; quoted zero when none.
+   * Cumulative non-voided POST_PAYMENT credit-note amount, including processing/failed refunds
+   * until voided. Not the successfully refunded total; does not alter invoice total.
    */
   private Amount postPaymentCreditNotesAmount;
 

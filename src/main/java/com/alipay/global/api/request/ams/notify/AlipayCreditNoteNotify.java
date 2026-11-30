@@ -10,14 +10,14 @@ import lombok.EqualsAndHashCode;
 public class AlipayCreditNoteNotify extends AlipayNotify {
 
   /**
-   * Legacy payload notification ID. Current delivery deduplication uses notify_id in the outer
-   * envelope.
+   * Legacy payload notification ID. Delivery deduplication uses outer envelope notify_id. Maximum
+   * length: 64 characters.
    */
   private String notifyId;
 
   /**
-   * Merchant credit note creation request ID shared by all lifecycle events. Used for correlation;
-   * deduplicate deliveries with outer notify_id.
+   * Merchant-assigned creation request ID shared across lifecycle events. Use it for correlation,
+   * not delivery deduplication. Maximum length: 64 characters.
    */
   private String creditNoteRequestId;
 
