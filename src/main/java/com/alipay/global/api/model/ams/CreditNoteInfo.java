@@ -30,27 +30,31 @@ public class CreditNoteInfo {
   /** The total credit note amount. */
   private Amount totalAmount;
 
-  /** The refund amount to the original payment method. Present when type is POST_PAYMENT. */
+  /**
+   * Saved planned original-method refund amount for refund-bearing POST_PAYMENT. Absent/null for
+   * note-only POST_PAYMENT and PRE_PAYMENT. Does not prove completion.
+   */
   private Amount refundAmount;
 
   /**
-   * The refund tracking status. Present when type is POST_PAYMENT and refund occurred. Maximum
-   * length: 32 characters.
+   * Saved progress: REFUND_INITIATED, REFUND_SUCCEEDED, or REFUND_FAILED. Absent/null before
+   * progress and for note-only notes. PRE_PAYMENT uses NOT_APPLICABLE where represented.
    */
   private String refundStatus;
 
   /**
-   * The refund transaction ID in the payment system. Present when type is POST_PAYMENT and refund
-   * occurred. Maximum length: 64 characters.
+   * Saved payment-system reference when obtained. Absent/null beforehand, for note-only
+   * POST_PAYMENT and PRE_PAYMENT. Does not prove refund success.
    */
   private String refundId;
 
-  /**
-   * The refund destination. Valid values: REFUND, CREDIT_BALANCE. Maximum length: 32 characters.
-   */
+  /** Original-method routing REFUND. Present when supplied at creation; absent/null otherwise. */
   private String refundDestination;
 
-  /** The structured reason code. Maximum length: 32 characters. */
+  /**
+   * The structured reason code: DUPLICATE, FRAUDULENT, ORDER_CHANGE, PRODUCT_UNSATISFACTORY,
+   * PRICE_ADJUSTMENT, or OTHER. Maximum length: 32 characters.
+   */
   private String reason;
 
   /** The free-text description of the reason. Maximum length: 512 characters. */
@@ -77,7 +81,10 @@ public class CreditNoteInfo {
    */
   private String voidedAt;
 
-  /** The creation timestamp. ISO 8601 format. Maximum length: 29 characters. */
+  /**
+   * The creation timestamp in ISO 8601 text. Not a lifecycle event ordering key. Maximum length: 29
+   * characters.
+   */
   private String createdAt;
 
   /** The line items. Maximum 100 elements. */

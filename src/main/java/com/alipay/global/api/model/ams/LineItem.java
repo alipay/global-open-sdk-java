@@ -34,8 +34,8 @@ public class LineItem {
   /** The description. Maximum length: 256 characters. */
   private String description;
 
-  /** The quantity. */
-  private String quantity;
+  /** Quantity credited, from 1 to 999. Present only in quantity mode. */
+  private Integer quantity;
 
   private Amount unitAmount;
 
@@ -43,4 +43,29 @@ public class LineItem {
 
   /** Custom metadata for special use cases. */
   private Map<String, String> metadata;
+
+  /**
+   * Money flow: C credits the customer; D debits the customer and subtracts itemAmount from the
+   * total.
+   */
+  private String direction;
+
+  public LineItem(
+      String creditNoteItemId,
+      String type,
+      String invoiceItemId,
+      String description,
+      Integer quantity,
+      Amount unitAmount,
+      Amount itemAmount,
+      Map<String, String> metadata) {
+    this.creditNoteItemId = creditNoteItemId;
+    this.type = type;
+    this.invoiceItemId = invoiceItemId;
+    this.description = description;
+    this.quantity = quantity;
+    this.unitAmount = unitAmount;
+    this.itemAmount = itemAmount;
+    this.metadata = metadata;
+  }
 }
