@@ -1,18 +1,25 @@
 # Antom SDK for Java
 
-Latest release: **3.2.5**
+Latest release: **3.2.6**
 
 ## Installation
 
 ```xml
 <dependency>
-    <groupId>com.alipay.global.sdk</groupId>
+    <groupId>com.antom.sdk</groupId>
     <artifactId>global-open-sdk-java</artifactId>
-    <version>3.2.5</version>
+    <version>3.2.6</version>
 </dependency>
 ```
 
 Requires JDK 8+.
+
+### Older releases
+
+Recommended Maven coordinates by SDK version:
+
+- **3.2.6 and later:** [`com.antom.sdk:global-open-sdk-java`](https://central.sonatype.com/artifact/com.antom.sdk/global-open-sdk-java)
+- **Before 3.2.6:** [`com.alipay.global.sdk:global-open-sdk-java`](https://central.sonatype.com/artifact/com.alipay.global.sdk/global-open-sdk-java)
 
 ## Quick start
 
@@ -293,6 +300,12 @@ method-specific constraints (such as JKOPay TWD or Octopus HKD multiples) must
 be checked separately; this utility does not validate payment-method context.
 
 ## Upgrade notes
+
+### Maven coordinates
+
+If you use the old Maven coordinates, version `3.2.6` redirects Maven to
+`com.antom.sdk`. Update your `groupId` to `com.antom.sdk` for future upgrades.
+Java imports stay the same.
 
 ### Pending security update
 
