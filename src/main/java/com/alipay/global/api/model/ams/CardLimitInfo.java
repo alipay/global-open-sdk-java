@@ -30,4 +30,11 @@ public class CardLimitInfo {
   private String perTransactionLimitMax;
 
   private String perCardLimitMax;
+
+  /**
+   * Per-transaction uplift, 0-100 inclusive. applyCard requires a valid explicit
+   * perTransactionLimitMax. updateCard needs no base. Omission/null leaves it unset on applyCard or
+   * unchanged on updateCard.
+   */
+  private Integer perTransactionLimitUpliftPercent;
 }
