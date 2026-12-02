@@ -21,18 +21,10 @@ import lombok.*;
 @AllArgsConstructor
 public class AgenticMandate {
 
-  /**
-   * CreateBindingSession: Caller-provided Antom mandate identifier. Required when
-   * authorizeOnBind&#x3D;true and reused unchanged by inquirePaymentToken. Forbidden when
-   * authorizeOnBind&#x3D;false. Not a channel mandate ID or an idempotency key.
-   * CreateAuthenticationSession: Non-empty caller-generated Antom mandate handle, unique within
-   * merchant, userId and agent.agentId scope. Reuse unchanged in inquirePaymentToken. Not a channel
-   * mandate ID or request idempotency key. Required for createAuthenticationSession; use the
-   * createBindingSession parameter table for that session scenario.
-   */
+  /** Caller-provided mandate identifier. Reuse it unchanged as mandateId in inquirePaymentToken. */
   private String mandateId;
 
   private AgenticMandateIntent intent;
 
-  private Order order;
+  private AgenticSessionOrder order;
 }

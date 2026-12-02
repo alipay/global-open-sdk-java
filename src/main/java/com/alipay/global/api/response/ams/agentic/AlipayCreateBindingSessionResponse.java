@@ -21,30 +21,18 @@ import lombok.*;
 @Data
 public class AlipayCreateBindingSessionResponse extends AlipayResponse {
 
-  /** Binding intermediate-page URL. Required when result.resultStatus&#x3D;S. */
+  /** URL of the user session page. Returned when session creation succeeds. */
   private String normalUrl;
 
   /**
-   * Mastercard L2 mandate hash. Required only when result.resultStatus&#x3D;S and the request is
-   * CARD + MASTERCARD + authorizeOnBind&#x3D;true + purchaseType&#x3D;IMMEDIATE. Treat as opaque
-   * and pass unchanged to inquirePaymentToken. Not returned for other channels or scenarios. No
-   * separate length limit; subject to the total AMS message-size limit.
-   */
-  private String sdHash;
-
-  /**
-   * Encrypted binding-session data to pass unchanged to the frontend SDK. Do not parse or modify
-   * it. Required and non-empty only for successful CARD responses; omitted for APM and F/U. Valid
-   * until bindingSessionExpiryTime. Does not indicate completed binding or authorization, and is
-   * not a subsequent business-context identifier.
+   * Encrypted data for initializing the frontend binding SDK. Pass it unchanged. Required and
+   * nonempty only for S + CARD; omitted for APM and F/U. Valid until bindingSessionExpiryTime.
    */
   private String bindingSessionData;
 
   /**
-   * Binding session expiration time, required when result.resultStatus&#x3D;S. If redirect is not
-   * completed by then, the session ends and binding remains incomplete. Use a new bindingRequestId
-   * to create a new session. Wire value is an RFC 3339 / ISO 8601 string with a timezone, up to 64
-   * characters; it is not converted to a date object.
+   * Binding session expiration time as an ISO 8601 string with a timezone. Returned for S. After
+   * expiry, create a new session with a new bindingRequestId.
    */
   private String bindingSessionExpiryTime;
 }

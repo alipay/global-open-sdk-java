@@ -13,8 +13,8 @@
 package com.alipay.global.api.request.ams.agentic;
 
 import com.alipay.global.api.model.ams.*;
-import com.alipay.global.api.model.ams.AgenticAgentInfo;
-import com.alipay.global.api.model.ams.Env;
+import com.alipay.global.api.model.ams.AgenticAccountAgentInfo;
+import com.alipay.global.api.model.ams.AgenticAccountEnv;
 import com.alipay.global.api.request.AlipayRequest;
 import com.alipay.global.api.response.ams.agentic.AlipayInquireAccountInfoResponse;
 import lombok.*;
@@ -32,12 +32,12 @@ public class AlipayInquireAccountInfoRequest
    */
   private String requestId;
 
-  /** User email address. This SDK field is a string; no email-format validation is imposed. */
+  /** Email address of the user. */
   private String userLoginId;
 
-  private AgenticAgentInfo agent;
+  private AgenticAccountAgentInfo agent;
 
-  private Env env;
+  private AgenticAccountEnv env;
 
   public AlipayInquireAccountInfoRequest() {
     this.setPath("/ams/api/v1/agenticPayment/inquireAccountInfo");

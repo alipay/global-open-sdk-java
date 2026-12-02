@@ -13,10 +13,10 @@
 package com.alipay.global.api.request.ams.agentic;
 
 import com.alipay.global.api.model.ams.*;
-import com.alipay.global.api.model.ams.AgenticAgentInfo;
+import com.alipay.global.api.model.ams.AgenticBindingPaymentMethod;
 import com.alipay.global.api.model.ams.AgenticMandate;
-import com.alipay.global.api.model.ams.AgenticPaymentMethod;
-import com.alipay.global.api.model.ams.Env;
+import com.alipay.global.api.model.ams.AgenticSessionAgentInfo;
+import com.alipay.global.api.model.ams.AgenticSessionEnv;
 import com.alipay.global.api.request.AlipayRequest;
 import com.alipay.global.api.response.ams.agentic.AlipayCreateBindingSessionResponse;
 import lombok.*;
@@ -33,39 +33,39 @@ public class AlipayCreateBindingSessionRequest
    */
   private String bindingRequestId;
 
-  /** User email address. This SDK field is a string; no email-format validation is imposed. */
+  /** Email address of the user. */
   private String userLoginId;
 
-  private AgenticAgentInfo agent;
+  private AgenticSessionAgentInfo agent;
 
-  /**
-   * Whether to authorize while binding the payment method. false means binding only; true currently
-   * supports Visa, as stated in this field description. The selectedCardBrand field has its own
-   * documented combination restrictions.
-   */
+  /** Whether to authorize while binding. false binds only; true supports Visa and Mastercard. */
   private Boolean authorizeOnBind;
 
-  private AgenticPaymentMethod paymentMethod;
+  private AgenticBindingPaymentMethod paymentMethod;
 
   /**
-   * Purchase mode: IMMEDIATE (in-session purchase) or AUTONOMOUS (delegated purchase). RECURRING is
-   * reserved and unsupported; it returns PARAM_ILLEGAL/F without creating a session. Supported
-   * values (case-sensitive): IMMEDIATE, AUTONOMOUS.
+   * Purchase type: IMMEDIATE for an in-session transaction or AUTONOMOUS for a delegated purchase.
    */
   private String purchaseType;
 
   private AgenticMandate mandate;
 
-  /**
-   * ISO 3166-1 alpha-2 two-letter country or region code. Required only for Visa CARD binding; omit
-   * for other channels.
-   */
-  private String countryCode;
-
-  /** URL to which the user is redirected after completing the session. */
+  /** URL to redirect the user to after completing the session. */
   private String redirectUrl;
 
-  private Env env;
+  private AgenticSessionEnv env;
+
+  /**
+   * User country or region as an ISO 3166-1 alpha-2 two-letter code. Required only for Visa CARD
+   * binding; omit it for other channels.
+   */
+  private String userRegion;
+
+  /**
+   * HTTPS URL for binding-result notifications. If omitted, obtain the result through
+   * inquireBinding.
+   */
+  private String bindingNotificationUrl;
 
   public AlipayCreateBindingSessionRequest() {
     this.setPath("/ams/api/v1/agenticPayment/createBindingSession");

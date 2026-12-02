@@ -22,16 +22,13 @@ import lombok.*;
 public class AgenticBoundPaymentMethod {
 
   /**
-   * Payment method type. The closed, case-sensitive values are CARD, AlipayCN, AlipayHK and MPay.
-   * Internal wallet names with underscores are not public values; unsupported values return
-   * PARAM_ILLEGAL/F. Supported values (case-sensitive): CARD, AlipayCN, AlipayHK, MPay.
+   * Payment method type. Supported case-sensitive values are CARD, AlipayCN, AlipayHK, and MPay.
    */
   private String paymentMethodType;
 
   /**
-   * An opaque payment method reference returned by Antom for subsequent Agentic Payment calls. Do
-   * not parse it or depend on its format, lifetime or reuse count. This is not a payment credential
-   * or channel token.
+   * Payment method identifier returned by inquireAccountInfo. Pass the selected asset reference
+   * unchanged.
    */
   private String paymentMethodId;
 

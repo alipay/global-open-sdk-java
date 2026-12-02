@@ -13,9 +13,9 @@
 package com.alipay.global.api.request.ams.agentic;
 
 import com.alipay.global.api.model.ams.*;
-import com.alipay.global.api.model.ams.AgenticAgentInfo;
 import com.alipay.global.api.model.ams.AgenticPaymentMethod;
-import com.alipay.global.api.model.ams.Order;
+import com.alipay.global.api.model.ams.AgenticSessionAgentInfo;
+import com.alipay.global.api.model.ams.AgenticTokenOrder;
 import com.alipay.global.api.request.AlipayRequest;
 import com.alipay.global.api.response.ams.agentic.AlipayInquirePaymentTokenResponse;
 import lombok.*;
@@ -27,43 +27,31 @@ public class AlipayInquirePaymentTokenRequest
     extends AlipayRequest<AlipayInquirePaymentTokenResponse> {
 
   /**
-   * Authorization-context correlation identifier. Normally reuse
-   * createAuthenticationSession.authenticationRequestId. For A+ bind-and-authorize and CARD +
-   * MASTERCARD + authorizeOnBind&#x3D;true + IMMEDIATE, reuse createBindingSession.bindingRequestId
-   * and do not call createAuthenticationSession again for that authorization. No idempotency
-   * guarantee. mandateId continues to identify the Antom authorization context.
+   * Authorization-context reference. Reuse the creating authenticationRequestId or
+   * bindingRequestId. Do not authorize the same bind-and-authorize context again.
    */
   private String paymentTokenRequestId;
 
-  /**
-   * An opaque user identifier within the merchant scope. Do not include unnecessary personal
-   * information.
-   */
+  /** Email address of the user. */
   private String userLoginId;
 
-  private AgenticAgentInfo agent;
+  private AgenticSessionAgentInfo agent;
 
   private AgenticPaymentMethod paymentMethod;
 
   /**
-   * Antom mandate handle paired with paymentMethodId. Reuse the mandateId from the preceding
-   * authentication or bind-and-authorize request unchanged. Not a channel mandate ID or an
-   * idempotency key.
+   * Mandate identifier from the creating authentication or bind-and-authorize request. Reuse
+   * mandate.mandateId unchanged.
    */
   private String mandateId;
 
   /**
-   * String metadata. The request parameter table specifies the L2 mandate hash (sdHash) for
-   * Mastercard IMMEDIATE and AUTONOMOUS, taken unchanged from the successful authentication session
-   * or the matching Mastercard IMMEDIATE binding session. Mastercard AUTONOMOUS also requires the
-   * complete Agent-signed L3 mandate (serializedMandate). Keep it associated with the same
-   * authorization context; do not parse or rewrite it. The public table does not specify the
-   * internal encoding of these contents. No additional top-level sdHash or serializedMandate field
-   * is defined.
+   * Mastercard metadata as a JSON string. Include sdHash from the same authorization result query
+   * or notification. AUTONOMOUS also requires the Agent-signed serializedMandate.
    */
   private String metadata;
 
-  private Order order;
+  private AgenticTokenOrder order;
 
   public AlipayInquirePaymentTokenRequest() {
     this.setPath("/ams/api/v1/agenticPayment/inquirePaymentToken");

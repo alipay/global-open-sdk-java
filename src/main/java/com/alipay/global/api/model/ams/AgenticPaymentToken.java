@@ -22,49 +22,39 @@ import lombok.*;
 public class AgenticPaymentToken {
 
   /**
-   * One-time restricted payment credential (network token / DPAN). Required when
-   * result.resultStatus&#x3D;S.
+   * Payment credential value. Returned for S; card payment methods return a network token or DPAN.
    */
   private String token;
 
   /**
-   * Four-digit year YYYY. Required for successful Visa/Mastercard CARD responses; omitted for A+.
+   * Expiration year in YYYY format. Returned for successful card payment methods; omitted for
+   * wallets.
    */
   private String tokenExpirationYear;
 
   /**
-   * Two-digit month MM, from 01 to 12. Required for successful Visa/Mastercard CARD responses;
-   * omitted for A+.
+   * Expiration month in MM format, from 01 to 12. Returned for successful card payment methods;
+   * omitted for wallets.
    */
   private String tokenExpirationMonth;
 
   /**
-   * Credential expiration time, required when result.resultStatus&#x3D;S. Wire value is an RFC 3339
-   * / ISO 8601 string with a timezone, up to 64 characters; it is not converted to a date object.
+   * Credential expiration timestamp as an ISO 8601 string with a timezone. Returned when
+   * resultStatus is S.
    */
   private String tokenExpiration;
 
-  /**
-   * Optional credential availability snapshot. The only public value is ACTIVE. Expiration is
-   * expressed by tokenExpiration; EXPIRED, SUSPENDED and REVOKED are not returned. The credential
-   * cannot be used after expiration or restored to ACTIVE. Unknown or unmappable channel status, or
-   * inability to confirm usability, produces PROCESS_FAIL/F without paymentToken. May be omitted
-   * when successful issuance guarantees usability. Supported values (case-sensitive): ACTIVE.
-   */
+  /** Availability status of the payment credential. */
   private String status;
 
   /**
-   * Dynamic cryptogram type, required for successful Visa/Mastercard responses and omitted for A+.
-   * Closed values: DAVV, TAVV, CARD_APPLICATION_CRYPTOGRAM_SHORT_FORM, DYNAMIC_CARD_SECURITY_CODE.
-   * Visa uses DAVV/TAVV; Mastercard uses the other two values. Missing or unmappable channel
-   * dynamic data produces PROCESS_FAIL/F without paymentToken. Supported values (case-sensitive):
-   * DAVV, TAVV, CARD_APPLICATION_CRYPTOGRAM_SHORT_FORM, DYNAMIC_CARD_SECURITY_CODE.
+   * Dynamic cryptogram type. Returned for S + CARD; omitted for wallets. Values: DAVV, TAVV,
+   * CARD_APPLICATION_CRYPTOGRAM_SHORT_FORM, DYNAMIC_CARD_SECURITY_CODE.
    */
   private String dynamicDataType;
 
   /**
-   * Dynamic cryptogram value, required for successful Visa/Mastercard responses and omitted for A+.
-   * Missing channel dynamic data produces PROCESS_FAIL/F without paymentToken.
+   * Dynamic cryptogram value. Returned for successful card payment methods; omitted for wallets.
    */
   private String dynamicDataValue;
 }

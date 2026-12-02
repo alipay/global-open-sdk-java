@@ -13,10 +13,10 @@
 package com.alipay.global.api.request.ams.agentic;
 
 import com.alipay.global.api.model.ams.*;
-import com.alipay.global.api.model.ams.AgenticAgentInfo;
+import com.alipay.global.api.model.ams.AgenticAuthenticationAgentInfo;
 import com.alipay.global.api.model.ams.AgenticMandate;
 import com.alipay.global.api.model.ams.AgenticPaymentMethod;
-import com.alipay.global.api.model.ams.Env;
+import com.alipay.global.api.model.ams.AgenticSessionEnv;
 import com.alipay.global.api.request.AlipayRequest;
 import com.alipay.global.api.response.ams.agentic.AlipayCreateAuthenticationSessionResponse;
 import lombok.*;
@@ -33,40 +33,39 @@ public class AlipayCreateAuthenticationSessionRequest
    */
   private String authenticationRequestId;
 
-  /**
-   * An opaque user identifier within the merchant scope. Do not include unnecessary personal
-   * information.
-   */
+  /** Email address of the user. */
   private String userLoginId;
 
-  private AgenticAgentInfo agent;
+  private AgenticAuthenticationAgentInfo agent;
 
   /**
-   * Whether to bind a payment method during this authorization. true means authorize and bind;
-   * false or omission means authorize only (default false). When true,
-   * paymentMethod.paymentMethodId may be omitted and the page selects or collects the payment
-   * method.
+   * Whether to bind a payment method during authorization. Only A+ payment methods support this
+   * option.
    */
   private Boolean bindOnAuthorize;
 
   private AgenticPaymentMethod paymentMethod;
 
   /**
-   * Purchase mode: IMMEDIATE (in-session purchase) or AUTONOMOUS (delegated purchase). RECURRING is
-   * reserved and unsupported; it returns PARAM_ILLEGAL/F without creating a session. Supported
-   * values (case-sensitive): IMMEDIATE, AUTONOMOUS.
+   * Purchase type: IMMEDIATE for an in-session transaction or AUTONOMOUS for a delegated purchase.
    */
   private String purchaseType;
 
   private AgenticMandate mandate;
 
-  /** Country or region code. Use an uppercase ISO 3166-1 alpha-2 two-letter code when provided. */
-  private String countryCode;
-
-  /** URL to which the user is redirected after completing the session. */
+  /** URL to redirect the user to after completing the session. */
   private String redirectUrl;
 
-  private Env env;
+  private AgenticSessionEnv env;
+
+  /** User country or region as an uppercase ISO 3166-1 alpha-2 two-letter code. */
+  private String userRegion;
+
+  /**
+   * HTTPS URL for authorization-result notifications. If omitted, obtain the result through
+   * inquireAuthentication.
+   */
+  private String authenticationNotificationUrl;
 
   public AlipayCreateAuthenticationSessionRequest() {
     this.setPath("/ams/api/v1/agenticPayment/createAuthenticationSession");
