@@ -36,4 +36,11 @@ public class CardLimitDetail {
   private String perTransactionLimitMax;
 
   private String perCardLimitMax;
+
+  /**
+   * Effective per-transaction uplift, 0-100 inclusive, returned by inquireCardDetail. Zero is
+   * explicit. Unset or unusable uplift is omitted without creating parents or failing an successful
+   * inquiry.
+   */
+  private Integer perTransactionLimitUpliftPercent;
 }
