@@ -25,53 +25,85 @@ import lombok.*;
 @Data
 public class AlipayCreditNoteCreateRequest extends AlipayRequest<AlipayCreditNoteCreateResponse> {
 
-  /** The credit note request id. Maximum length: 64 characters. */
+  /**
+   * Merchant-unique key for one Create operation. For a retry, send the original key and complete
+   * original body. Use a new key only for a separate eligible credit after the original outcome is
+   * known. Maximum length: 64 characters.
+   */
   private String creditNoteRequestId;
 
-  /** The invoice ID. Maximum length: 64 characters. */
+  /** ID of the eligible invoice owned by the merchant. Maximum length: 64 characters. */
   private String invoiceId;
 
-  /** The type. Maximum length: 32 characters. Note: See documentation for details. */
+  /**
+   * PRE_PAYMENT for an open invoice or POST_PAYMENT for a paid invoice. Supply the type explicitly.
+   * Maximum length: 32 characters.
+   */
   private String type;
 
   private Amount totalAmount;
 
   /**
-   * The credit note items. Item-level quantity and itemAmount follow the conditional rules
-   * documented by CreditNoteCreateItem.
+   * Send for an itemized credit. Omit or send an empty array for a flat credit with totalAmount.
    */
   private List<CreditNoteCreateItem> items;
 
   private Amount refundAmount;
 
-  /** The refund destination. Maximum length: 32 characters. Note: See documentation for details. */
+  /**
+   * REFUND selects an original-method POST_PAYMENT refund. Without refundAmount, use the resolved
+   * net. Omit for PRE_PAYMENT or an unused selector; null is outside v1. Maximum length: 32
+   * characters.
+   */
   private String refundDestination;
 
-  /** The reason for the status change. Maximum length: 32 characters. */
+  /**
+   * Send when a structured adjustment reason is known. Omit otherwise. Maximum length: 32
+   * characters.
+   */
   private String reason;
 
-  /** The detailed description of the reason. Maximum length: 512 characters. */
+  /**
+   * Send a short business explanation when needed. Omit otherwise. Maximum length: 512 characters.
+   */
   private String reasonDescription;
 
-  /** The memo. Maximum length: 512 characters. */
+  /**
+   * Send when the customer-facing PDF needs a note. Omit otherwise. Explicit JSON null is outside
+   * the v1 schema. Maximum length: 512 characters.
+   */
   private String memo;
 
-  /** The email type. Maximum length: 16 characters. */
+  /**
+   * Set NONE to suppress customer email. Omission defaults to CREDIT_NOTE. Maximum length: 16
+   * characters.
+   */
   private String emailType;
 
-  /** The language. Maximum length: 10 characters. Note: See documentation for details. */
+  /**
+   * Set a BCP 47 language tag to localize the email and PDF. Omission defaults to en. Maximum
+   * length: 10 characters.
+   */
   private String language;
 
-  /** The effective date. Maximum length: 29 characters. Note: See documentation for details. */
+  /**
+   * Accounting date at UTC midnight, invoice finalization through today, at most 1,825 days back.
+   * Use invoice creation if finalization is absent; omission uses current UTC date. Maximum length:
+   * 29 characters.
+   */
   private String effectiveDate;
 
   /**
-   * Custom metadata for special use cases. Maximum length: 65535 characters. The value must be a
-   * valid JSON object string.
+   * JSON-encoded merchant object, at most 65,535 characters. Blank means absent; reject malformed
+   * JSON, non-object values, or a less-than character in keys or string values. Maximum length:
+   * 65535 characters.
    */
   private String metadata;
 
-  /** The URL that receives credit note notifications. Maximum length: 2048 characters. */
+  /**
+   * Send to override the configured notification URL for this note. The field is write-only. The
+   * merchant supplies a reachable URL. Maximum length: 2048 characters.
+   */
   private String creditNoteNotifyUrl;
 
   public AlipayCreditNoteCreateRequest() {
