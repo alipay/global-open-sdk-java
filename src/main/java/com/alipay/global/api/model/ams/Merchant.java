@@ -50,4 +50,10 @@ public class Merchant {
 
   /** ISO 3166-1 alpha-2 merchant country or region code. */
   private String merchantCountryCode;
+
+  /**
+   * Country or region where the merchant operates. Use an ISO 3166-1 alpha-2 two-letter code.
+   * Maximum length: 2 characters.
+   */
+  private String merchantRegion;
 }

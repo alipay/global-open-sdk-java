@@ -21,16 +21,9 @@ import lombok.*;
 @AllArgsConstructor
 public class AgenticBoundPaymentMethodDetail {
 
-  /**
-   * Controlled card-brand display value. Required for CARD; the closed, case-sensitive values are
-   * VISA and MASTERCARD. Other card brands are excluded from paymentMethods. APM wallet names are
-   * returned in paymentMethodType. Supported values (case-sensitive): VISA, MASTERCARD.
-   */
+  /** Card brand. Maximum length: 64 characters. */
   private String cardBrand;
 
-  /**
-   * Masked last-four-character summary of the payment asset or account. Returned for CARD and the
-   * currently supported APM wallets.
-   */
+  /** Last four characters of the card number or wallet account. Maximum length: 4 characters. */
   private String lastFour;
 }

@@ -33,40 +33,43 @@ public class AlipayCreateAuthenticationSessionRequest
    */
   private String authenticationRequestId;
 
-  /**
-   * An opaque user identifier within the merchant scope. Do not include unnecessary personal
-   * information.
-   */
+  /** Email address of the user. Maximum length: 64 characters. */
   private String userLoginId;
 
   private AgenticAgentInfo agent;
 
   /**
-   * Whether to bind a payment method during this authorization. true means authorize and bind;
-   * false or omission means authorize only (default false). When true,
-   * paymentMethod.paymentMethodId may be omitted and the page selects or collects the payment
-   * method.
+   * Whether to bind a payment method during authorization. Only A+ payment methods support this
+   * option.
    */
   private Boolean bindOnAuthorize;
 
   private AgenticPaymentMethod paymentMethod;
 
   /**
-   * Purchase mode: IMMEDIATE (in-session purchase) or AUTONOMOUS (delegated purchase). RECURRING is
-   * reserved and unsupported; it returns PARAM_ILLEGAL/F without creating a session. Supported
-   * values (case-sensitive): IMMEDIATE, AUTONOMOUS.
+   * Purchase type: IMMEDIATE for an in-session transaction or AUTONOMOUS for a delegated purchase.
+   * Maximum length: 64 characters.
    */
   private String purchaseType;
 
   private AgenticMandate mandate;
 
-  /** Country or region code. Use an uppercase ISO 3166-1 alpha-2 two-letter code when provided. */
-  private String countryCode;
-
-  /** URL to which the user is redirected after completing the session. */
+  /** URL to redirect the user to after completing the session. Maximum length: 2048 characters. */
   private String redirectUrl;
 
   private Env env;
+
+  /**
+   * User country or region as an uppercase ISO 3166-1 alpha-2 two-letter code. Maximum length: 2
+   * characters.
+   */
+  private String userRegion;
+
+  /**
+   * HTTPS URL for authorization-result notifications. If omitted, obtain the result through
+   * inquireAuthentication. Maximum length: 2048 characters.
+   */
+  private String authenticationNotificationUrl;
 
   public AlipayCreateAuthenticationSessionRequest() {
     this.setPath("/ams/api/v1/agenticPayment/createAuthenticationSession");
