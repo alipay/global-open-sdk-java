@@ -14,6 +14,7 @@ package com.alipay.global.api.response.ams.billing;
 
 import com.alipay.global.api.model.ams.*;
 import com.alipay.global.api.response.AlipayResponse;
+import java.util.List;
 import lombok.*;
 
 /** AlipayBillingSubscriptionCancelResponse */
@@ -34,20 +35,29 @@ public class AlipayBillingSubscriptionCancelResponse extends AlipayResponse {
   private Boolean cancelAtPeriodEnd;
 
   /**
-   * The generated credit note ID. Returned for an immediate termination that generates prorated
-   * credit. Maximum length: 64 characters.
+   * Single credit note ID under the existing cancellation contract. Omitted on explicit full or
+   * exact refund responses, which return creditNoteIds instead.
    */
   private String creditNoteId;
 
   /**
-   * The credit amount in the smallest currency unit. Returned together with
-   * &#x60;creditNoteId&#x60; and &#x60;creditNoteCurrency&#x60;.
+   * Total credited amount in minor units, represented as a digit string. Explicit refund success
+   * returns \&quot;0\&quot; through \&quot;9007199254740991\&quot;. Omitted on managed refusal,
+   * conflict, or unresolved outcomes.
    */
-  private Long creditNoteAmount;
+  private String creditNoteAmount;
 
   /**
-   * The three-letter ISO 4217 currency code for &#x60;creditNoteAmount&#x60;. Returned together
-   * with &#x60;creditNoteId&#x60;. Maximum length: 3 characters.
+   * Currency of the credited amount. Explicit refund success uses one currency for all notes; exact
+   * refunds use the requested currency. Three uppercase ISO 4217 letters. Legacy behavior is
+   * unchanged.
    */
   private String creditNoteCurrency;
+
+  /**
+   * Issued note IDs on explicit refund success. Zero-balance full refund returns []. Omitted on
+   * legacy, refusal, conflict, or unresolved outcomes. Up to 100 distinct IDs, 64 ASCII characters
+   * each.
+   */
+  private List<String> creditNoteIds;
 }
