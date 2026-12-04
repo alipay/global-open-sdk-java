@@ -21,12 +21,14 @@ import lombok.*;
 @Data
 public class AlipayCreditNoteVoidResponse extends AlipayResponse {
 
-  /** The credit note ID. Maximum length: 64 characters. Note: See documentation for details. */
+  /** Business ID of voided credit note. Returned when success. Maximum length: 64 characters. */
   private String creditNoteId;
 
-  /** The current status. Maximum length: 32 characters. Note: See documentation for details. */
+  /** VOIDED — terminal cancelled state. Returned when success. Maximum length: 32 characters. */
   private String status;
 
-  /** The voided at. Maximum length: 29 characters. Note: See documentation for details. */
+  /**
+   * ISO 8601 timestamp with timezone offset. Returned when success. Maximum length: 29 characters.
+   */
   private String voidedAt;
 }

@@ -21,40 +21,46 @@ import lombok.*;
 @AllArgsConstructor
 public class CreditNoteSummary {
 
-  /** The credit note ID. Maximum length: 64 characters. */
+  /**
+   * Credit note ID. Pass this ID back unchanged when using it as a List cursor. Maximum length: 64
+   * characters.
+   */
   private String creditNoteId;
 
-  /** The unique ID assigned by Antom to identify a customer. Maximum length: 64 characters. */
+  /** Customer ID. Maximum length: 64 characters. */
   private String customerId;
 
-  /** The invoice ID. Maximum length: 64 characters. */
+  /** Invoice ID. Maximum length: 64 characters. */
   private String invoiceId;
 
-  /** The type. Maximum length: 32 characters. */
+  /** PRE_PAYMENT or POST_PAYMENT. Maximum length: 32 characters. */
   private String type;
 
-  /** The current status. Maximum length: 32 characters. */
+  /** Current note state. Maximum length: 32 characters. */
   private String status;
 
   private Amount totalAmount;
 
   private Amount refundAmount;
 
-  /** The reason for the status change. Maximum length: 32 characters. */
+  /** Returned when a reason is saved. Maximum length: 32 characters. */
   private String reason;
 
-  /** The effective date. Maximum length: 29 characters. */
+  /** Effective date in UTC. Maximum length: 29 characters. */
   private String effectiveDate;
 
-  /** The refund status. Maximum length: 32 characters. Note: See documentation for details. */
+  /**
+   * Returned when refund progress exists. PRE_PAYMENT uses NOT_APPLICABLE where represented.
+   * Maximum length: 32 characters.
+   */
   private String refundStatus;
 
-  /** The voided at. Maximum length: 29 characters. */
+  /** Returned when the note was voided. Maximum length: 29 characters. */
   private String voidedAt;
 
-  /** The refunded at. Maximum length: 29 characters. */
+  /** Returned when the refund succeeded. Maximum length: 29 characters. */
   private String refundedAt;
 
-  /** The created at. Maximum length: 29 characters. */
+  /** Creation timestamp in UTC. Maximum length: 29 characters. */
   private String createdAt;
 }

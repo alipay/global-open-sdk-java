@@ -23,12 +23,19 @@ import lombok.*;
 @Data
 public class AlipayCreditNoteInquireListResponse extends AlipayResponse {
 
-  /** The has more. */
+  /**
+   * On success, true when another matching note exists beyond the current page in the requested
+   * direction. False when that direction is exhausted. Read the result envelope on failure or
+   * unknown outcome.
+   */
   private Boolean hasMore;
 
-  /** The total number of records. Note: See documentation for details. */
+  /**
+   * Matching count when includeTotal&#x3D;true and available; may be omitted on an empty
+   * merchant-wide page. Wire int64, supported 0–2147483647.
+   */
   private Long totalCount;
 
-  /** The list. Note: See documentation for details. */
+  /** Returned on S. An empty or out-of-range page returns an empty array. */
   private List<CreditNoteSummary> list;
 }

@@ -23,37 +23,68 @@ import lombok.*;
 public class AlipayCreditNoteInquireListRequest
     extends AlipayRequest<AlipayCreditNoteInquireListResponse> {
 
-  /** The invoice ID. Maximum length: 64 characters. */
+  /**
+   * Send to limit the query to one invoice. Omit for the merchant-wide query. Maximum length: 64
+   * characters.
+   */
   private String invoiceId;
 
-  /** The unique ID assigned by Antom to identify a customer. Maximum length: 64 characters. */
+  /**
+   * Send to filter by customer. Omit to include all customers in the merchant scope. Maximum
+   * length: 64 characters.
+   */
   private String customerId;
 
-  /** The current status. Maximum length: 128 characters. */
+  /**
+   * Send a comma-separated list to filter by saved status. Omit for all statuses. Maximum length:
+   * 128 characters.
+   */
   private String status;
 
-  /** The type. Maximum length: 32 characters. */
+  /**
+   * Send PRE_PAYMENT or POST_PAYMENT to filter by type. Omit for both. Maximum length: 32
+   * characters.
+   */
   private String type;
 
-  /** The reason for the status change. Maximum length: 32 characters. */
+  /**
+   * Send to limit the results to one credit reason. Omit for all reasons. Maximum length: 32
+   * characters.
+   */
   private String reason;
 
-  /** The start date. Maximum length: 29 characters. */
+  /**
+   * Send an inclusive lower bound on creation time in ISO 8601 UTC. A date-only value starts at UTC
+   * midnight. Omit for no lower bound. Maximum length: 29 characters.
+   */
   private String startDate;
 
-  /** The end date. Maximum length: 29 characters. */
+  /**
+   * Send an inclusive upper bound on creation time in ISO 8601 UTC. A date-only value starts at UTC
+   * midnight. Omit for no upper bound. The end must be on or after the start. Maximum length: 29
+   * characters.
+   */
   private String endDate;
 
-  /** The starting after. Maximum length: 64 characters. Note: See documentation for details. */
+  /**
+   * Return results after the cursor in the List response order. Use the last creditNoteId from the
+   * current page. Omit when using endingBefore. Maximum length: 64 characters.
+   */
   private String startingAfter;
 
-  /** The ending before. Maximum length: 64 characters. Note: See documentation for details. */
+  /**
+   * Return results before the cursor in the List response order. Use the first creditNoteId from
+   * the current page. Omit when using startingAfter. Maximum length: 64 characters.
+   */
   private String endingBefore;
 
-  /** The limit. */
+  /** Set the page size from 1 to 100. The maximum is 100 and the default is 20. */
   private Integer limit;
 
-  /** The include total. */
+  /**
+   * Set true to request the top-level totalCount when available. If false or omitted, totalCount is
+   * omitted.
+   */
   private Boolean includeTotal;
 
   public AlipayCreditNoteInquireListRequest() {

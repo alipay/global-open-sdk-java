@@ -22,25 +22,26 @@ import lombok.*;
 public class CreditNoteCreateItem {
 
   /**
-   * The credit note item type. Valid values are INVOICE_LINE_ITEM and CUSTOM_LINE_ITEM. Maximum
-   * length: 32 characters.
+   * INVOICE_LINE_ITEM or CUSTOM_LINE_ITEM for each provided line. Maximum length: 32 characters.
    */
   private String type;
 
   /**
-   * The invoice item ID. Required when type is INVOICE_LINE_ITEM. Maximum length: 64 characters.
+   * Required for an invoice-linked line. Use an item on the specified invoice. Maximum length: 64
+   * characters.
    */
   private String invoiceItemId;
 
   /**
-   * The custom line item description. Required when type is CUSTOM_LINE_ITEM. Maximum length: 256
+   * Supply a nonempty business description for a custom line. Omit an unset optional description
+   * for an invoice line. Explicit JSON null is outside the v1 schema. Maximum length: 256
    * characters.
    */
   private String description;
 
   /**
-   * The quantity to credit. For an INVOICE_LINE_ITEM, provide either quantity or itemAmount, but
-   * not both.
+   * Whole quantity 1–999. Invoice quantity mode requires it and uses the remaining eligible
+   * quantity. Custom unit pricing defaults to 1. Omit it in amount mode.
    */
   private Integer quantity;
 

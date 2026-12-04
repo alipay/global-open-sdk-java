@@ -21,19 +21,25 @@ import lombok.*;
 @AllArgsConstructor
 public class CreditNoteItem {
 
-  /** The credit note item ID. Maximum length: 64 characters. */
+  /** Item business ID Maximum length: 64 characters. */
   private String creditNoteItemId;
 
-  /** The credit note item type. Maximum length: 32 characters. */
+  /** INVOICE_LINE_ITEM or CUSTOM_LINE_ITEM Maximum length: 32 characters. */
   private String type;
 
-  /** The related invoice item ID. Omitted for a custom line item. Maximum length: 64 characters. */
+  /** Referenced invoice item. Present for INVOICE_LINE_ITEM only. Maximum length: 64 characters. */
   private String invoiceItemId;
 
-  /** The credit note item description. Maximum length: 256 characters. */
+  /**
+   * On success, returns the saved description when available. Custom lines require a description at
+   * creation. Omitted when no description is available. Maximum length: 256 characters.
+   */
   private String description;
 
-  /** The credited quantity. */
+  /**
+   * Saved quantity when present; quantity pricing uses 1–2147483647 and invoice eligible-quantity
+   * limits. Custom unit pricing defaults to 1; amount-only lines may omit quantity.
+   */
   private Integer quantity;
 
   private Amount unitAmount;
