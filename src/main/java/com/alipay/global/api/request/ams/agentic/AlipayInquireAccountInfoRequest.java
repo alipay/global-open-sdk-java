@@ -32,7 +32,7 @@ public class AlipayInquireAccountInfoRequest
    */
   private String requestId;
 
-  /** User email address. This SDK field is a string; no email-format validation is imposed. */
+  /** Email address of the user. Maximum length: 64 characters. */
   private String userLoginId;
 
   private AgenticAgentInfo agent;

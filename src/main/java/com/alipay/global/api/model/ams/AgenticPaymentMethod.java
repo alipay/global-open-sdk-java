@@ -22,21 +22,20 @@ import lombok.*;
 public class AgenticPaymentMethod {
 
   /**
-   * Payment method type. Case-sensitive supported values: CARD, AlipayCN, AlipayHK, MPay. See the
-   * enclosing API paymentMethod description for scenario rules.
+   * Payment method type. Supported case-sensitive values are CARD, AlipayCN, AlipayHK, and MPay.
+   * Maximum length: 64 characters.
    */
   private String paymentMethodType;
 
   /**
-   * Opaque Antom payment method reference. Pass unchanged. Omit for createBindingSession;
-   * conditionally required for createAuthenticationSession and required for inquirePaymentToken.
-   * See the enclosing API description.
+   * Payment method identifier returned by inquireAccountInfo. Pass the selected asset reference
+   * unchanged. Maximum length: 128 characters.
    */
   private String paymentMethodId;
 
   /**
-   * Case-sensitive card brand: VISA or MASTERCARD. Omit for APM. Requiredness and supported
-   * combinations depend on the API and scenario; see the enclosing API paymentMethod description.
+   * Case-sensitive card brand. Supported card values are VISA and MASTERCARD. Omit for APM; see the
+   * operation for required combinations. Maximum length: 64 characters.
    */
   private String selectedCardBrand;
 }
