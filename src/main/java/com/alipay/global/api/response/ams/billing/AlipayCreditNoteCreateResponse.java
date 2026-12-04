@@ -24,26 +24,37 @@ import lombok.*;
 @Data
 public class AlipayCreditNoteCreateResponse extends AlipayResponse {
 
-  /** The credit note ID. Maximum length: 64 characters. Note: See documentation for details. */
+  /**
+   * Business ID of the created credit note. Returned when result&#x3D;S. Maximum length: 64
+   * characters.
+   */
   private String creditNoteId;
 
   /**
-   * The credit note request id. Maximum length: 64 characters. Note: See documentation for details.
+   * Echo of the request idempotency key. Returned when result&#x3D;S. Maximum length: 64
+   * characters.
    */
   private String creditNoteRequestId;
 
-  /** The invoice ID. Maximum length: 64 characters. Note: See documentation for details. */
+  /** Echo of the invoice ID. Returned when result&#x3D;S. Maximum length: 64 characters. */
   private String invoiceId;
 
-  /** The type. Maximum length: 32 characters. Note: See documentation for details. */
+  /**
+   * Echo of request type. Enum: PRE_PAYMENT, POST_PAYMENT. Returned when result&#x3D;S. Maximum
+   * length: 32 characters.
+   */
   private String type;
 
-  /** The current status. Maximum length: 32 characters. Note: See documentation for details. */
+  /**
+   * Saved state on successful Create/replay: ISSUED, PROCESSING, REFUNDED, or REFUND_FAILED. Create
+   * replay of VOIDED or REFUND_FAILED is rejected; inquiry/void share VOIDED. Maximum length: 32
+   * characters.
+   */
   private String status;
 
   /**
-   * The unique ID assigned by Antom to identify a customer. Maximum length: 64 characters. Note:
-   * See documentation for details.
+   * Customer ID the credit note belongs to (derived from invoice). Returned when result&#x3D;S.
+   * Maximum length: 64 characters.
    */
   private String customerId;
 
@@ -51,42 +62,69 @@ public class AlipayCreditNoteCreateResponse extends AlipayResponse {
 
   private Amount refundAmount;
 
-  /** The refund status. Maximum length: 32 characters. Note: See documentation for details. */
+  /**
+   * Saved refund progress when available for refund-bearing POST_PAYMENT; may be absent before
+   * submission. PRE_PAYMENT uses NOT_APPLICABLE; note-only POST_PAYMENT has no progress. Maximum
+   * length: 32 characters.
+   */
   private String refundStatus;
 
-  /** The refund id. Maximum length: 64 characters. Note: See documentation for details. */
+  /**
+   * On success, returns the saved payment-system refund reference when available. Omitted before
+   * that, and for note-only POST_PAYMENT and PRE_PAYMENT. A reference alone does not prove refund
+   * success. Maximum length: 64 characters.
+   */
   private String refundId;
 
   /**
-   * The reason for the status change. Maximum length: 32 characters. Note: See documentation for
-   * details.
+   * Echo of request reason. Returned when result&#x3D;S and reason provided in request. Maximum
+   * length: 32 characters.
    */
   private String reason;
 
   /**
-   * The detailed description of the reason. Maximum length: 512 characters. Note: See documentation
-   * for details.
+   * Echo of request reasonDescription. Returned when result&#x3D;S and reasonDescription provided
+   * in request. Maximum length: 512 characters.
    */
   private String reasonDescription;
 
-  /** The refund destination. Maximum length: 32 characters. Note: See documentation for details. */
+  /**
+   * Echoes REFUND when supplied in the accepted request. May be absent for an amount-only refund
+   * request; response omission does not mean no refund was requested. Maximum length: 32
+   * characters.
+   */
   private String refundDestination;
 
-  /** The credit note items returned when the credit note is created successfully. */
+  /**
+   * Array of up to 100 items. An empty array or an omitted optional field represents no lines.
+   * Explicit null is outside the schema.
+   */
   private List<CreditNoteItem> items;
 
-  /** The memo. Maximum length: 512 characters. Note: See documentation for details. */
+  /**
+   * On success, returns the saved customer-facing PDF memo when supplied. Omitted otherwise.
+   * Maximum length: 512 characters.
+   */
   private String memo;
 
-  /** The effective date. Note: See documentation for details. */
+  /**
+   * Effective date of the credit note (ISO 8601 in UTC, for example, 2026-06-04T00:00:00Z).
+   * Returned when result&#x3D;S.
+   */
   private String effectiveDate;
 
-  /** The issued at. Maximum length: 29 characters. Note: See documentation for details. */
+  /**
+   * Timestamp when credit note transitioned to ISSUED. Returned when result&#x3D;S. Maximum length:
+   * 29 characters.
+   */
   private String issuedAt;
 
-  /** The refunded at. Maximum length: 29 characters. Note: See documentation for details. */
+  /**
+   * Timestamp when refund was confirmed. Present when status&#x3D;REFUNDED. Maximum length: 29
+   * characters.
+   */
   private String refundedAt;
 
-  /** The created at. Note: See documentation for details. */
+  /** Creation timestamp. Returned when result&#x3D;S. */
   private String createdAt;
 }

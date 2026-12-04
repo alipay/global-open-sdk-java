@@ -22,10 +22,16 @@ import lombok.*;
 @Data
 public class AlipayCreditNoteVoidRequest extends AlipayRequest<AlipayCreditNoteVoidResponse> {
 
-  /** The credit note ID. Maximum length: 64 characters. Note: See documentation for details. */
+  /**
+   * Credit note ID to void. Must belong to the requesting merchant. A note that is already VOIDED
+   * cannot reverse the balance again. Maximum length: 64 characters.
+   */
   private String creditNoteId;
 
-  /** The reason for the status change. Maximum length: 512 characters. */
+  /**
+   * Optional free-text void reason, up to 512 characters. Billing accepts but does not save the
+   * supplied value; previously stored values remain unchanged.
+   */
   private String reason;
 
   public AlipayCreditNoteVoidRequest() {
