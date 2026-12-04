@@ -13,6 +13,7 @@
 package com.alipay.global.api.request.ams.billing;
 
 import com.alipay.global.api.model.ams.*;
+import com.alipay.global.api.model.ams.Amount;
 import com.alipay.global.api.model.ams.BillingSubscriptionCancelCancellationDetails;
 import com.alipay.global.api.request.AlipayRequest;
 import com.alipay.global.api.response.ams.billing.AlipayBillingSubscriptionCancelResponse;
@@ -47,6 +48,15 @@ public class AlipayBillingSubscriptionCancelRequest
    * default value is NONE. Maximum length: 18 characters.
    */
   private String prorationBehavior;
+
+  /**
+   * Full refund selector for enabled prepaid TERMINATE. \&quot;true\&quot; refunds the
+   * current-period eligible balance and excludes refundAmount. \&quot;false\&quot; or omission is
+   * neutral. Not nullable.
+   */
+  private String isFullRefund;
+
+  private Amount refundAmount;
 
   public AlipayBillingSubscriptionCancelRequest() {
     this.setPath("/ams/api/v1/billing/subscription/cancel");
