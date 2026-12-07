@@ -23,9 +23,10 @@ import lombok.*;
 public class Order {
 
   /**
-   * For createPaymentSession, false suppresses automatic receipt email only. True, null or omission
-   * retain the existing eligible post-payment email rules. Does not suppress receipt PDF creation
-   * or guarantee email delivery. Omit in APIs that do not document support.
+   * For createPaymentSession, JSON boolean false suppresses automatic receipt email only; quoted
+   * strings are invalid. True, null, or omission retains existing email rules and recipient
+   * requirements. Payment and PDF creation are unchanged. Supply only in the enabled merchant,
+   * site, and environment. Omit in APIs that do not document support.
    */
   private Boolean sendReceipt;
 
