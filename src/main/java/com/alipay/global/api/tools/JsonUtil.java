@@ -32,6 +32,23 @@ public final class JsonUtil {
    */
   public static String toJson(Object value) throws AlipayApiException {
     try {
+      if (value instanceof com.alipay.global.api.request.AlipayRequest) {
+        String path = ((com.alipay.global.api.request.AlipayRequest<?>) value).getPath();
+        if ("/ams/api/v1/payments/pay".equals(path)
+            || "/ams/sandbox/api/v1/payments/pay".equals(path)
+            || "/v1/payments/pay".equals(path)) {
+          com.fasterxml.jackson.databind.JsonNode tree = MAPPER.valueToTree(value);
+          com.fasterxml.jackson.databind.JsonNode order = tree.get("order");
+          if (order != null && order.isObject()) {
+            com.fasterxml.jackson.databind.JsonNode preference = order.get("needDeclaration");
+            if (preference != null && preference.isBoolean()) {
+              ((com.fasterxml.jackson.databind.node.ObjectNode) order)
+                  .put("needDeclaration", preference.booleanValue() ? "true" : "false");
+            }
+          }
+          return MAPPER.writeValueAsString(tree);
+        }
+      }
       return MAPPER.writeValueAsString(value);
     } catch (JsonProcessingException | IllegalArgumentException e) {
       throw new AlipayApiException("Failed to serialize JSON.", e);
