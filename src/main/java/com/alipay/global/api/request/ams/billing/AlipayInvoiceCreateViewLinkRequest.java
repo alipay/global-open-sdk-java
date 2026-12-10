@@ -37,10 +37,16 @@ public class AlipayInvoiceCreateViewLinkRequest
   private String invoiceRequestId;
 
   /**
-   * Number of days until the link expires. Defaults to 7 days if not provided. Cannot be zero or
-   * negative. Range: 1-365. Can be null (defaults to 7).
+   * The Antom payment ID for invoice lookup, up to 64 characters. Use it alone, without invoiceId
+   * or invoiceRequestId. Omission retains the existing invoice lookup rules.
    */
-  private Integer linkExpiryDays;
+  private String paymentId;
+
+  /**
+   * Maximum link lifetime from generation, in minutes (1-1440). Omission or JSON null uses 1440
+   * minutes. Invoice expiry can shorten it; expiresAt reports the actual cutoff.
+   */
+  private Integer linkExpiryMinutes;
 
   public AlipayInvoiceCreateViewLinkRequest() {
     this.setPath("/ams/api/v1/billing/invoice/createViewLink");
