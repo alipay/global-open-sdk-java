@@ -1,0 +1,23 @@
+README.md
+  s_8b61b165ce7ca1::t_57dec70573ec60 3,9,11,17-23,304-308
+  s_8b61b165ce7ca1::t_82f82bd2acb6e8 309
+pom.xml
+  s_8b61b165ce7ca1::t_70a95c3c10602a 7
+  s_8b61b165ce7ca1::t_05d7484e495d23 4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.4",
+  "base_commit_sha": "9227406a8b949490ae921f5313facd4d741ca33b",
+  "prompts": {},
+  "sessions": {
+    "s_8b61b165ce7ca1": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1aeb7-3306-7703-92b1-d9a51c526191",
+        "model": "keygate-primary/gpt-6.2-sol"
+      },
+      "human_author": "毅城 <zhangqizeng.zqz@digital-engine.com>"
+    }
+  }
+}
