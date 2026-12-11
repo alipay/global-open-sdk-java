@@ -20,6 +20,7 @@ import com.alipay.global.api.model.ams.CustomizedInfo;
 import com.alipay.global.api.model.ams.Env;
 import com.alipay.global.api.model.ams.FundTransferInfo;
 import com.alipay.global.api.model.ams.Merchant;
+import com.alipay.global.api.model.ams.MerchantSubscriptionInfo;
 import com.alipay.global.api.model.ams.Order;
 import com.alipay.global.api.model.ams.PayInvoiceCreation;
 import com.alipay.global.api.model.ams.PaymentFactor;
@@ -172,6 +173,8 @@ public class AlipayPayRequest extends AlipayRequest<AlipayPayResponse> {
   private String locale;
 
   private PayInvoiceCreation invoiceCreation;
+
+  private MerchantSubscriptionInfo merchantSubscriptionInfo;
 
   public AlipayPayRequest() {
     this.setPath("/ams/api/v1/payments/pay");
