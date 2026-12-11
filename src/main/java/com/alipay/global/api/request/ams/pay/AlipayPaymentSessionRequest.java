@@ -23,6 +23,7 @@ import com.alipay.global.api.model.ams.CustomizedInfo;
 import com.alipay.global.api.model.ams.Env;
 import com.alipay.global.api.model.ams.ExcludedPaymentMethod;
 import com.alipay.global.api.model.ams.FundTransferInfo;
+import com.alipay.global.api.model.ams.MerchantSubscriptionInfo;
 import com.alipay.global.api.model.ams.Order;
 import com.alipay.global.api.model.ams.PaymentFactor;
 import com.alipay.global.api.model.ams.PaymentMethod;
@@ -180,6 +181,8 @@ public class AlipayPaymentSessionRequest extends AlipayRequest<AlipayPaymentSess
   private AutomaticTax automaticTax;
 
   private PaymentSessionInvoiceCreation invoiceCreation;
+
+  private MerchantSubscriptionInfo merchantSubscriptionInfo;
 
   public AlipayPaymentSessionRequest() {
     this.setPath("/ams/api/v1/payments/createPaymentSession");
