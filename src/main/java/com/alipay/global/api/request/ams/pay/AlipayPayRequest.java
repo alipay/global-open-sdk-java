@@ -19,6 +19,7 @@ import com.alipay.global.api.model.ams.CreditPayPlan;
 import com.alipay.global.api.model.ams.CustomizedInfo;
 import com.alipay.global.api.model.ams.Env;
 import com.alipay.global.api.model.ams.FundTransferInfo;
+import com.alipay.global.api.model.ams.InlinePaySubscription;
 import com.alipay.global.api.model.ams.Merchant;
 import com.alipay.global.api.model.ams.MerchantSubscriptionInfo;
 import com.alipay.global.api.model.ams.Order;
@@ -175,6 +176,8 @@ public class AlipayPayRequest extends AlipayRequest<AlipayPayResponse> {
   private PayInvoiceCreation invoiceCreation;
 
   private MerchantSubscriptionInfo merchantSubscriptionInfo;
+
+  private InlinePaySubscription subscription;
 
   public AlipayPayRequest() {
     this.setPath("/ams/api/v1/payments/pay");

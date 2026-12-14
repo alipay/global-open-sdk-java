@@ -16,6 +16,7 @@ import com.alipay.global.api.model.ams.*;
 import com.alipay.global.api.model.ams.AcquirerInfo;
 import com.alipay.global.api.model.ams.Amount;
 import com.alipay.global.api.model.ams.ChallengeActionForm;
+import com.alipay.global.api.model.ams.InlineCreatedSubscription;
 import com.alipay.global.api.model.ams.OrderCodeForm;
 import com.alipay.global.api.model.ams.PspCustomerInfo;
 import com.alipay.global.api.model.ams.Quote;
@@ -156,4 +157,12 @@ public class AlipayPayResponse extends AlipayResponse {
    * the request and result.resultCode is SUCCESS.
    */
   private String currentPeriodEnd;
+
+  private InlineCreatedSubscription subscription;
+
+  /**
+   * Payment status for this payment attempt, distinct from the subscription creation status.
+   * Preserve unknown values.
+   */
+  private String paymentStatus;
 }
