@@ -1,0 +1,22 @@
+src/main/java/com/alipay/global/api/model/ams/MerchantSubscriptionInfo.java
+  h_1d8ed0d44d1cfd 1-25
+src/main/java/com/alipay/global/api/request/ams/billing/AlipayInvoiceCreateViewLinkRequest.java
+  h_1d8ed0d44d1cfd 40-41,43-49
+src/main/java/com/alipay/global/api/request/ams/pay/AlipayPayRequest.java
+  h_1d8ed0d44d1cfd 23,177-178
+src/main/java/com/alipay/global/api/request/ams/pay/AlipayPaymentSessionRequest.java
+  h_1d8ed0d44d1cfd 26,185-186
+src/main/java/com/alipay/global/api/response/ams/billing/AlipayInvoiceCreateViewLinkResponse.java
+  h_1d8ed0d44d1cfd 44-46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "78e3c3f4460d55415b8931bbfbf63172bed781f4",
+  "prompts": {},
+  "humans": {
+    "h_1d8ed0d44d1cfd": {
+      "author": "什宜 <youhang.you@antgroup.com>"
+    }
+  }
+}
