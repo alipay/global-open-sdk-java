@@ -1,0 +1,22 @@
+src/main/java/com/alipay/global/api/model/ams/AgenticBindCard.java
+  h_1d8ed0d44d1cfd 1-53
+src/main/java/com/alipay/global/api/model/ams/AgenticBindPaymentMethod.java
+  h_1d8ed0d44d1cfd 1-28
+src/main/java/com/alipay/global/api/model/ams/AgenticBindPaymentMethodDetail.java
+  h_1d8ed0d44d1cfd 1-31
+src/main/java/com/alipay/global/api/request/ams/agentic/AlipayBindPaymentMethodRequest.java
+  h_1d8ed0d44d1cfd 1-73
+src/main/java/com/alipay/global/api/response/ams/agentic/AlipayBindPaymentMethodResponse.java
+  h_1d8ed0d44d1cfd 1-41
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "cd4e2e594b41bb8926307c2ad0149258b8870ad6",
+  "prompts": {},
+  "humans": {
+    "h_1d8ed0d44d1cfd": {
+      "author": "什宜 <youhang.you@antgroup.com>"
+    }
+  }
+}
