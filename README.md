@@ -1,6 +1,6 @@
 # Antom SDK for Java
 
-Latest release: **3.2.7**
+Latest release: **3.2.8**
 
 ## Installation
 
@@ -8,7 +8,7 @@ Latest release: **3.2.7**
 <dependency>
     <groupId>com.antom.sdk</groupId>
     <artifactId>global-open-sdk-java</artifactId>
-    <version>3.2.7</version>
+    <version>3.2.8</version>
 </dependency>
 ```
 
