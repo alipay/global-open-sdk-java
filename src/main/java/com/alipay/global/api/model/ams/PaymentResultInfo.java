@@ -22,12 +22,15 @@ import lombok.*;
 public class PaymentResultInfo {
 
   /**
-   * Uniquely identifies a card number and can be used to determine whether different customers are
-   * using the same card number. Maximum length: 256 characters.
+   * Stable card fingerprint: 64 lowercase hexadecimal characters for the same card and merchant.
+   * Returned on success when card details are available; otherwise omitted, never null.
    */
   private String fingerprint;
 
-  /** The name of the card issuer bank */
+  /**
+   * Card issuer name. Returned for successful card payments; other states do not guarantee this
+   * field.
+   */
   private String issuerName;
 
   /** 卡支付失败且渠道返回时的原始错误码 */
@@ -47,13 +50,18 @@ public class PaymentResultInfo {
    */
   private String cardNo;
 
-  /** The card brand, which can be used to display to the user */
+  /**
+   * Card brand. Returned for successful card payments; other states do not guarantee this field.
+   */
   private String cardBrand;
 
   /** The token of the card, the value of this parameter is used by paymentMethodId in the pay */
   private String cardToken;
 
-  /** The issuing country of the card */
+  /**
+   * Two-letter issuing country code. Returned for successful card payments; other states do not
+   * guarantee this field.
+   */
   private String issuingCountry;
 
   /** The funding type of the card. */

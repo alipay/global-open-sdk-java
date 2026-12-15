@@ -48,17 +48,12 @@ public class CardPaymentMethodDetail {
   private UserName instUserName;
 
   /**
-   * The year the card expires. Pass in the last two digits of the year number. For example, if the
-   * expiration year is 2025, the value of this parameter is 25. More information: Maximum length: 2
-   * characters
+   * Last two digits of the card expiry year as a string. Returned for successful CARD vaulting
+   * results.
    */
   private String expiryYear;
 
-  /**
-   * The month the card expires. Pass in two digits representing the month. For example, if the
-   * expiration month is February, the value of this parameter is 02. More information: Maximum
-   * length: 2 characters
-   */
+  /** Card expiry month as a two-digit string. Returned for successful CARD vaulting results. */
   private String expiryMonth;
 
   private Address billingAddress;
@@ -76,20 +71,17 @@ public class CardPaymentMethodDetail {
   private String maskedCardNo;
 
   /**
-   * System-generated card identifier for deduplication. In AMS vaulting, it is a stable
-   * 64-character lowercase hexadecimal string, independent of cardToken. Returned when
-   * result.resultStatus is S and card information is available; inquireVaulting also requires
-   * vaultingStatus SUCCESS. Otherwise omitted, never null. Do not include in merchant requests.
+   * Stable fingerprint for the same card and merchant: 64 lowercase hexadecimal characters.
+   * Returned on successful CARD vaulting when card details are available; otherwise omitted, never
+   * null.
    */
   private String fingerprint;
 
   private String authenticationFlow;
 
   /**
-   * The funding type of the card. Valid values are: CREDIT: indicates a credit card. DEBIT:
-   * indicates a debit card. PREPAID: indicates a prepaid card. CHARGE: indicates a charge card.
-   * DEFERRED_DEBIT: indicates a deferred debit card. This parameter is returned when the value of
-   * paymentMethodType is CARD and the information is available from the channel.
+   * Card funding type: CREDIT, DEBIT, PREPAID, CHARGE, or DEFERRED_DEBIT. Unknown channel funding
+   * returns null. Consumers must tolerate null and future values.
    */
   public enum FundingEnum {
     CREDIT("CREDIT"),
@@ -130,10 +122,8 @@ public class CardPaymentMethodDetail {
   }
 
   /**
-   * The funding type of the card. Valid values are: CREDIT: indicates a credit card. DEBIT:
-   * indicates a debit card. PREPAID: indicates a prepaid card. CHARGE: indicates a charge card.
-   * DEFERRED_DEBIT: indicates a deferred debit card. This parameter is returned when the value of
-   * paymentMethodType is CARD and the information is available from the channel.
+   * Card funding type: CREDIT, DEBIT, PREPAID, CHARGE, or DEFERRED_DEBIT. Unknown channel funding
+   * returns null. Consumers must tolerate null and future values.
    */
   private FundingEnum funding;
 
@@ -143,21 +133,16 @@ public class CardPaymentMethodDetail {
 
   private String bin;
 
-  /**
-   * The issuer name of the card. This parameter is returned when the value of paymentMethodType is
-   * CARD and the information is available from the channel.
-   */
+  /** Card issuer name, up to 128 characters. Returned for successful CARD vaulting results. */
   private String issuerName;
 
-  /**
-   * The issuing country of the card. The value of this parameter is a 2-letter country code that
-   * follows ISO 3166 Country Codes standard. This parameter is returned when the value of
-   * paymentMethodType is CARD and the information is available from the channel.
-   */
+  /** Two-letter issuing country code. Returned for successful CARD vaulting results. */
   private String issuingCountry;
 
+  /** Last four digits of the card number. Returned for successful CARD vaulting results. */
   private String lastFour;
 
+  /** Cardholder name. First and last names can be null when only a full name is provided. */
   private UserName cardholderName;
 
   /**
@@ -223,4 +208,7 @@ public class CardPaymentMethodDetail {
   private String enableAuthenticationUpgrade;
 
   private MpiData mpiData;
+
+  /** Card BIN: the first six or eight digits. Returned for successful CARD vaulting results. */
+  private String cardBin;
 }
