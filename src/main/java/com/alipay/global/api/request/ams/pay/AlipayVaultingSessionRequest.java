@@ -72,6 +72,12 @@ public class AlipayVaultingSessionRequest extends AlipayRequest<AlipayVaultingSe
    */
   private Map<String, Object> paymentMethodMetaData;
 
+  /**
+   * Vaulting scene: CHECKOUT_VAULT returns normalUrl; ELEMENT_VAULT returns vaultingSessionData for
+   * the client SDK. The SDK does not supply a default.
+   */
+  private String productScene;
+
   public AlipayVaultingSessionRequest() {
     this.setPath("/ams/api/v1/vaults/createVaultingSession");
   }

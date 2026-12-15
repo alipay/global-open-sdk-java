@@ -26,7 +26,9 @@ public enum TransactionStatusType {
 
   CANCELLED("CANCELLED"),
 
-  PENDING("PENDING");
+  PENDING("PENDING"),
+
+  AUTHED_EXPIRED("AUTHED_EXPIRED");
 
   private String value;
 

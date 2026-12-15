@@ -38,6 +38,12 @@ public class AlipayInquireDirectRefundRequest
    */
   private String refundRequestId;
 
+  /**
+   * The unique ID to identify a merchant account. Note: Specify this parameter when you use a
+   * single client ID across multiple locations. More information: Maximum length: 32 characters
+   */
+  private String merchantAccountId;
+
   public AlipayInquireDirectRefundRequest() {
     this.setPath("/ams/api/v1/aba/funds/inquireDirectRefund");
   }
