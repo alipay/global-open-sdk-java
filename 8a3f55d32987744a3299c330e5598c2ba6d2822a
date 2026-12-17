@@ -1,0 +1,14 @@
+src/main/java/com/alipay/global/api/model/ams/CustomerBelongsTo.java
+  h_1d8ed0d44d1cfd 79-83
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.9",
+  "base_commit_sha": "8a3f55d32987744a3299c330e5598c2ba6d2822a",
+  "prompts": {},
+  "humans": {
+    "h_1d8ed0d44d1cfd": {
+      "author": "什宜 <youhang.you@antgroup.com>"
+    }
+  }
+}
