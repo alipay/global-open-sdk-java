@@ -71,9 +71,8 @@ public class CardPaymentMethodDetail {
   private String maskedCardNo;
 
   /**
-   * Stable fingerprint for the same card and merchant: 64 lowercase hexadecimal characters.
-   * Returned on successful CARD vaulting when card details are available; otherwise omitted, never
-   * null.
+   * Stable card fingerprint: 64 lowercase hexadecimal characters. Returned on successful CARD
+   * vaulting when card details are available; otherwise omitted, never null.
    */
   private String fingerprint;
 
@@ -142,7 +141,6 @@ public class CardPaymentMethodDetail {
   /** Last four digits of the card number. Returned for successful CARD vaulting results. */
   private String lastFour;
 
-  /** Cardholder name. First and last names can be null when only a full name is provided. */
   private UserName cardholderName;
 
   /**

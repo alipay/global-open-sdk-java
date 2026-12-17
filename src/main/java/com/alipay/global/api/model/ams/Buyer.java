@@ -22,6 +22,44 @@ import lombok.*;
 @AllArgsConstructor
 public class Buyer {
 
+  /** Retains the existing sixteen-field constructor; the new customer ID remains unset. */
+  public Buyer(
+      List<String> preferredLocales,
+      String businessName,
+      String buyerType,
+      String referenceBuyerId,
+      UserName buyerName,
+      String buyerPhoneNo,
+      String buyerEmail,
+      String buyerRegistrationTime,
+      Boolean isAccountVerified,
+      Integer successfulOrderCount,
+      String buyerPhoneNoContryCode,
+      Amount successfulOrderAmount,
+      String dateOfLastPaidPurchase,
+      String dateOfFirstPaidPurchase,
+      List<BuyerTaxId> taxIds,
+      Address businessAddress) {
+    this(
+        preferredLocales,
+        businessName,
+        buyerType,
+        referenceBuyerId,
+        buyerName,
+        buyerPhoneNo,
+        buyerEmail,
+        buyerRegistrationTime,
+        isAccountVerified,
+        successfulOrderCount,
+        buyerPhoneNoContryCode,
+        successfulOrderAmount,
+        dateOfLastPaidPurchase,
+        dateOfFirstPaidPurchase,
+        taxIds,
+        businessAddress,
+        null);
+  }
+
   /**
    * Ordered PDF-language preferences for createPaymentSession. Match BCP 47 tags in order using
    * exact, case-insensitive matching. Skip unsupported tags without inferring regional variants.
@@ -111,4 +149,10 @@ public class Buyer {
   private List<BuyerTaxId> taxIds;
 
   private Address businessAddress;
+
+  /**
+   * Billing customer ID for pay and createPaymentSession. Omit this field in APIs that do not
+   * document support.
+   */
+  private String billingCustomerId;
 }
