@@ -179,6 +179,14 @@ public class AlipayPayRequest extends AlipayRequest<AlipayPayResponse> {
 
   private InlinePaySubscription subscription;
 
+  /**
+   * For CARD payments, set this field to true to have Antom collect installment information on an
+   * intermediate page. If creditPayPlan is provided, the buyer cannot change the specified number
+   * of installments. If the card does not support installments, the payment fails. Set this field
+   * to false or omit it (default) to skip collection.
+   */
+  private Boolean enableInstallmentCollection;
+
   public AlipayPayRequest() {
     this.setPath("/ams/api/v1/payments/pay");
   }
