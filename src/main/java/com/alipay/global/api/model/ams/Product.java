@@ -13,6 +13,7 @@
 package com.alipay.global.api.model.ams;
 
 import java.util.List;
+import java.util.Map;
 import lombok.*;
 
 /** Product */
@@ -51,9 +52,10 @@ public class Product {
   private String unitLabel;
 
   /**
-   * Custom key-value metadata stored as JSON string The value must be a valid JSON object string.
+   * Product metadata as a JSON object. Returned only when result.resultCode is SUCCESS and metadata
+   * was set.
    */
-  private String metadata;
+  private Map<String, Object> metadata;
 
   /**
    * Filter by active status. O - true&#x3D;return only active products, false&#x3D;return only
