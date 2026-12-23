@@ -18,6 +18,7 @@ import com.alipay.global.api.model.ams.RecurringSettings;
 import com.alipay.global.api.model.ams.Tier;
 import com.alipay.global.api.response.AlipayResponse;
 import java.util.List;
+import java.util.Map;
 import lombok.*;
 
 /** AlipayPriceCreateResponse */
@@ -109,11 +110,8 @@ public class AlipayPriceCreateResponse extends AlipayResponse {
    */
   private List<Tier> tiers;
 
-  /**
-   * Metadata encoded as a JSON object string. Returned only when &#x60;result.resultCode&#x60; is
-   * &#x60;SUCCESS&#x60; and metadata was set. The SDK must expose the stored string unchanged.
-   */
-  private String metadata;
+  /** Price metadata as a JSON object. May be null when not set. */
+  private Map<String, Object> metadata;
 
   /** ISO 8601 creation timestamp Returned only when result.resultCode is SUCCESS. */
   private String createdAt;

@@ -13,7 +13,7 @@
 package com.alipay.global.api.response.ams.billing;
 
 import com.alipay.global.api.model.ams.*;
-import com.alipay.global.api.model.ams.ProductDefaultPrice;
+import com.alipay.global.api.model.ams.Price;
 import com.alipay.global.api.response.AlipayResponse;
 import java.util.List;
 import java.util.Map;
@@ -94,7 +94,7 @@ public class AlipayProductInquireDetailsResponse extends AlipayResponse {
    * When prices array contains items, each Price object&#39;s M fields (priceId, productId,
    * pricingModel, active, createdAt) are mandatory Returned only when result.resultCode is SUCCESS.
    */
-  private List<ProductDefaultPrice> prices;
+  private List<Price> prices;
 
   /**
    * Idempotency key. O - May be null in the response when the value is not set. Returned only when

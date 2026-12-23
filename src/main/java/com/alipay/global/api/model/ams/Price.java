@@ -13,6 +13,7 @@
 package com.alipay.global.api.model.ams;
 
 import java.util.List;
+import java.util.Map;
 import lombok.*;
 
 /** Price */
@@ -94,11 +95,8 @@ public class Price {
    */
   private List<Tier> tiers;
 
-  /**
-   * Custom key-value metadata stored as JSON string. O - May be null in the response when the value
-   * is not set The value must be a valid JSON object string.
-   */
-  private String metadata;
+  /** Price metadata as a JSON object. May be null when not set. */
+  private Map<String, Object> metadata;
 
   /** ISO 8601 creation timestamp */
   private String createdAt;
