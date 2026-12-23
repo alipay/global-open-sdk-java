@@ -15,6 +15,7 @@ package com.alipay.global.api.response.ams.billing;
 import com.alipay.global.api.model.ams.*;
 import com.alipay.global.api.response.AlipayResponse;
 import java.util.List;
+import java.util.Map;
 import lombok.*;
 
 /** AlipayProductCreateResponse */
@@ -65,10 +66,10 @@ public class AlipayProductCreateResponse extends AlipayResponse {
   private String unitLabel;
 
   /**
-   * Metadata encoded as a JSON object string. Returned only when &#x60;result.resultCode&#x60; is
-   * &#x60;SUCCESS&#x60; and metadata was set. The SDK must expose the stored string unchanged.
+   * Product metadata as a JSON object. Returned only when result.resultCode is SUCCESS and metadata
+   * was set.
    */
-  private String metadata;
+  private Map<String, Object> metadata;
 
   /**
    * Product active status. true&#x3D;product is active and can be used for new subscriptions,

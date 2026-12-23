@@ -13,9 +13,10 @@
 package com.alipay.global.api.response.ams.billing;
 
 import com.alipay.global.api.model.ams.*;
-import com.alipay.global.api.model.ams.Price;
+import com.alipay.global.api.model.ams.ProductDefaultPrice;
 import com.alipay.global.api.response.AlipayResponse;
 import java.util.List;
+import java.util.Map;
 import lombok.*;
 
 /** AlipayProductInquireDetailsResponse */
@@ -55,11 +56,10 @@ public class AlipayProductInquireDetailsResponse extends AlipayResponse {
   private String unitLabel;
 
   /**
-   * Custom key-value metadata stored as JSON string. O - May be null in the response when the value
-   * is not set The value must be a valid JSON object string. Returned only when result.resultCode
-   * is SUCCESS.
+   * Product metadata as a JSON object. Returned only when result.resultCode is SUCCESS and metadata
+   * was set.
    */
-  private String metadata;
+  private Map<String, Object> metadata;
 
   /**
    * Product active status. true&#x3D;product is active and can be used for new subscriptions,
@@ -94,7 +94,7 @@ public class AlipayProductInquireDetailsResponse extends AlipayResponse {
    * When prices array contains items, each Price object&#39;s M fields (priceId, productId,
    * pricingModel, active, createdAt) are mandatory Returned only when result.resultCode is SUCCESS.
    */
-  private List<Price> prices;
+  private List<ProductDefaultPrice> prices;
 
   /**
    * Idempotency key. O - May be null in the response when the value is not set. Returned only when
