@@ -1,0 +1,71 @@
+src/main/java/com/alipay/global/api/model/ams/MeterAdjustmentInvoiceItem.java
+  s_94b2027ac2a6d6::t_3e7d34993fdb2b 1-27
+src/main/java/com/alipay/global/api/model/ams/MeterAlert.java
+  s_94b2027ac2a6d6::t_09fecc3be33710 1-59
+src/main/java/com/alipay/global/api/model/ams/MeterAlertPaginator.java
+  s_94b2027ac2a6d6::t_b7d40c49ba5d9f 1-29
+src/main/java/com/alipay/global/api/model/ams/MeterAlertTriggered.java
+  s_94b2027ac2a6d6::t_d02d772175b485 1-25
+src/main/java/com/alipay/global/api/model/ams/MeterAlertTriggeredPayload.java
+  s_94b2027ac2a6d6::t_929f026345bd42 1-16
+src/main/java/com/alipay/global/api/model/ams/MeterEventCancel.java
+  s_94b2027ac2a6d6::t_e11919c1ac1778 1-26
+src/main/java/com/alipay/global/api/model/ams/MeterEventReceipt.java
+  s_94b2027ac2a6d6::t_5f1419e78698a4 1-38
+src/main/java/com/alipay/global/api/model/ams/MeterEventSummary.java
+  s_94b2027ac2a6d6::t_9957687e282650 1-36
+src/main/java/com/alipay/global/api/request/ams/billing/AlipayMeterActivateAlertRequest.java
+  s_94b2027ac2a6d6::t_dd1582d7887462 1-36
+src/main/java/com/alipay/global/api/request/ams/billing/AlipayMeterArchiveAlertRequest.java
+  s_94b2027ac2a6d6::t_11662fd52a5607 1-35
+src/main/java/com/alipay/global/api/request/ams/billing/AlipayMeterCreateAlertRequest.java
+  s_94b2027ac2a6d6::t_5b6629f6295afa 1-52
+src/main/java/com/alipay/global/api/request/ams/billing/AlipayMeterDeactivateAlertRequest.java
+  s_94b2027ac2a6d6::t_91cd100cbae7ee 1-36
+src/main/java/com/alipay/global/api/request/ams/billing/AlipayMeterEventAdjustmentCreateRequest.java
+  s_94b2027ac2a6d6::t_19774257b27160 1-46
+src/main/java/com/alipay/global/api/request/ams/billing/AlipayMeterEventCreateRequest.java
+  s_94b2027ac2a6d6::t_51830ef8d6dd8e 1-54
+src/main/java/com/alipay/global/api/request/ams/billing/AlipayMeterEventSummaryInquireListRequest.java
+  s_94b2027ac2a6d6::t_2660d13848b2b0 1-54
+src/main/java/com/alipay/global/api/request/ams/billing/AlipayMeterInquireAlertDetailRequest.java
+  s_94b2027ac2a6d6::t_7819702dbf6a04 1-36
+src/main/java/com/alipay/global/api/request/ams/billing/AlipayMeterInquireAlertListRequest.java
+  s_94b2027ac2a6d6::t_bac5855d6d080f 1-50
+src/main/java/com/alipay/global/api/request/ams/notify/AlipayMeterAlertTriggeredNotify.java
+  s_94b2027ac2a6d6::t_5040254d6c91bc 1-13
+src/main/java/com/alipay/global/api/response/ams/billing/AlipayMeterActivateAlertResponse.java
+  s_94b2027ac2a6d6::t_fb71f50d43ec7a 1-27
+src/main/java/com/alipay/global/api/response/ams/billing/AlipayMeterArchiveAlertResponse.java
+  s_94b2027ac2a6d6::t_a2bfc135fa9931 1-27
+src/main/java/com/alipay/global/api/response/ams/billing/AlipayMeterCreateAlertResponse.java
+  s_94b2027ac2a6d6::t_419857ea8afaa8 1-28
+src/main/java/com/alipay/global/api/response/ams/billing/AlipayMeterDeactivateAlertResponse.java
+  s_94b2027ac2a6d6::t_13d98e0399fa33 1-27
+src/main/java/com/alipay/global/api/response/ams/billing/AlipayMeterEventAdjustmentCreateResponse.java
+  s_94b2027ac2a6d6::t_4faeeea23b86c2 1-46
+src/main/java/com/alipay/global/api/response/ams/billing/AlipayMeterEventCreateResponse.java
+  s_94b2027ac2a6d6::t_f46cd8c9f79592 1-29
+src/main/java/com/alipay/global/api/response/ams/billing/AlipayMeterEventSummaryInquireListResponse.java
+  s_94b2027ac2a6d6::t_caaf3c7b1a78e7 1-29
+src/main/java/com/alipay/global/api/response/ams/billing/AlipayMeterInquireAlertDetailResponse.java
+  s_94b2027ac2a6d6::t_bd2a142adc373a 1-26
+src/main/java/com/alipay/global/api/response/ams/billing/AlipayMeterInquireAlertListResponse.java
+  s_94b2027ac2a6d6::t_d639c0cd4e442c 1-30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "ccf516d2a06c2588e80d6507f1407df89d59b08e",
+  "prompts": {},
+  "sessions": {
+    "s_94b2027ac2a6d6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2ab01-7d6a-7d11-9675-a8a3d6aa99f3",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "什宜 <youhang.you@antgroup.com>"
+    }
+  }
+}
