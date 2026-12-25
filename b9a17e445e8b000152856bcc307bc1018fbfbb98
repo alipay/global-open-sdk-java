@@ -1,0 +1,21 @@
+README.md
+  s_ecead30efc7c53::t_8c1f978e0332fc 3,11
+pom.xml
+  s_ecead30efc7c53::t_20deb05a78b720 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.0",
+  "base_commit_sha": "b9a17e445e8b000152856bcc307bc1018fbfbb98",
+  "prompts": {},
+  "sessions": {
+    "s_ecead30efc7c53": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a29653-c0cd-74b0-9786-d6f09d4eafd8",
+        "model": "gpt-6.3-astra"
+      },
+      "human_author": "什宜 <youhang.you@antgroup.com>"
+    }
+  }
+}
