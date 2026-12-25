@@ -1,0 +1,14 @@
+src/main/java/com/alipay/global/api/model/ams/Event.java
+  h_1d8ed0d44d1cfd 31-37
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.2",
+  "base_commit_sha": "77091fdf97dc72d85aa8e3c01560d416abd22865",
+  "prompts": {},
+  "humans": {
+    "h_1d8ed0d44d1cfd": {
+      "author": "什宜 <youhang.you@antgroup.com>"
+    }
+  }
+}
