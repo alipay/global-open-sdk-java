@@ -5,7 +5,7 @@ import lombok.Data;
 @Data
 public class MeterAlertTriggered {
 
-  /** Identifier of the trigger event. */
+  /** Identifier of this alert occurrence. */
   private String triggerEventId;
 
   /** Identifier of the meter alert. */
@@ -17,9 +17,9 @@ public class MeterAlertTriggered {
   /** Threshold configured for the meter alert. */
   private Long threshold;
 
-  /** ISO 8601 timestamp of the trigger event. */
+  /** ISO 8601 time when the alert triggered. */
   private String triggerTime;
 
-  /** Meter data for the trigger event. */
+  /** Customer and meter usage associated with this occurrence. */
   private MeterAlertTriggeredPayload payload;
 }

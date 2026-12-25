@@ -21,7 +21,7 @@ import lombok.*;
 @AllArgsConstructor
 public class MeterAlertPaginator {
 
-  private Integer totalItems;
+  private Long totalItems;
 
   private Integer currentPage;
 

@@ -5,12 +5,12 @@ import lombok.Data;
 @Data
 public class MeterAlertTriggeredPayload {
 
-  /** Identifier of the customer associated with the alert. */
+  /** Identifier of the customer whose usage triggered the alert. */
   private String customerId;
 
-  /** Identifier of the meter associated with the alert. */
+  /** Identifier of the meter tracking usage. */
   private String meterId;
 
-  /** Meter value reported for the trigger event. */
+  /** Metered usage reported with the alert. */
   private String value;
 }
