@@ -28,4 +28,11 @@ public class Event {
   private Long eventTimestamp;
 
   private EventPayload payload;
+
+  /** Required for each event. Send SUBSCRIPTION. */
+  private String usageScenario;
+
+  public Event(String idempotencyKey, Long eventTimestamp, EventPayload payload) {
+    this(idempotencyKey, eventTimestamp, payload, null);
+  }
 }
