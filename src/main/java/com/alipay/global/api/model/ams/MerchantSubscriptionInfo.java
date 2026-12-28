@@ -20,6 +20,22 @@ import lombok.*;
 @NoArgsConstructor
 @AllArgsConstructor
 public class MerchantSubscriptionInfo {
+  public MerchantSubscriptionInfo(PeriodRule periodRule) {
+    this.periodRule = periodRule;
+  }
 
   private PeriodRule periodRule;
+
+  /**
+   * Set to true for AlipayCN authorization and payment. In this case, singleAmount, periodRule and
+   * agreementInfo.authState are required.
+   */
+  private Boolean isAuthorizationAndPay;
+
+  private Amount singleAmount;
+
+  private Amount totalAmount;
+
+  /** Maximum number of payments under the agreement. Omit for no limit. */
+  private Integer totalPaymentTime;
 }
