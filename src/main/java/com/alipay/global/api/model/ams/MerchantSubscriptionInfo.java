@@ -20,9 +20,6 @@ import lombok.*;
 @NoArgsConstructor
 @AllArgsConstructor
 public class MerchantSubscriptionInfo {
-  public MerchantSubscriptionInfo(PeriodRule periodRule) {
-    this.periodRule = periodRule;
-  }
 
   private PeriodRule periodRule;
 
