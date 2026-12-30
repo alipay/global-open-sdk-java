@@ -15,8 +15,11 @@ public class ErrorEvent {
   /** The idempotency key. Maximum length: 128 characters. */
   private String idempotencyKey;
 
-  /** The original event timestamp, 13-digit millisecond timestamp. */
-  private Long eventTimestamp;
+  /**
+   * The optional original event time in ISO 8601 UTC format with second precision, for example
+   * 2026-12-30T06:00:00Z. Omitted if the time is missing or cannot be parsed.
+   */
+  private String eventTimestamp;
 
   private EventPayload payload;
 }
