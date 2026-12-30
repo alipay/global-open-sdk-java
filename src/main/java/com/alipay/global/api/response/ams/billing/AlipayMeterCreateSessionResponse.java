@@ -25,7 +25,8 @@ public class AlipayMeterCreateSessionResponse extends AlipayResponse {
   private String sessionId;
 
   /**
-   * The session expiry time. Maximum length: 13 characters. Note: See documentation for details.
+   * The session expiration time in UTC, formatted as an ISO 8601 string with second precision.
+   * Example: 2026-12-30T06:00:00Z. Note: See documentation for details.
    */
   private String sessionExpiryTime;
 }
