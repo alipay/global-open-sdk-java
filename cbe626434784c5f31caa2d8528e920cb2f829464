@@ -1,0 +1,18 @@
+src/main/java/com/alipay/global/api/model/ams/BatchPaymentOrder.java
+  h_1d8ed0d44d1cfd 1-47
+src/main/java/com/alipay/global/api/request/ams/pay/AlipayBatchCreatePaymentSessionRequest.java
+  h_1d8ed0d44d1cfd 1-84
+src/main/java/com/alipay/global/api/response/ams/pay/AlipayBatchCreatePaymentSessionResponse.java
+  h_1d8ed0d44d1cfd 1-51
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.8.3",
+  "base_commit_sha": "cbe626434784c5f31caa2d8528e920cb2f829464",
+  "prompts": {},
+  "humans": {
+    "h_1d8ed0d44d1cfd": {
+      "author": "什宜 <youhang.you@antgroup.com>"
+    }
+  }
+}
